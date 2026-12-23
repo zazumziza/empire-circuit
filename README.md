@@ -52,3 +52,11 @@ An Android-first isometric business simulation / idle tycoon built with Godot 4.
 
 ## Important
 Do not commit signing keystores, passwords, API keys or private credentials. Keep release signing secrets in GitHub Actions secrets or a local untracked file.
+
+## Fully offline product contract
+- The installed game must launch and remain fully playable with Airplane Mode enabled.
+- No account, authentication, server API, cloud save, ad network, analytics, remote config, online leaderboard, billing SDK or remote asset dependency.
+- Bundle all gameplay data, art, fonts, audio and tutorials with the app.
+- Release verification must inspect the merged Android manifest and packaged dependencies; target zero runtime network requests and no INTERNET permission.
+- Local saves remain on-device. Uninstall/device loss can destroy saves unless a manual export feature is later approved.
+- See docs/COMPETITOR_ANALYSIS.md for competitor research, offline architecture and acceptance tests.
