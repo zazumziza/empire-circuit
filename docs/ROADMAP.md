@@ -10,7 +10,7 @@
 - Progression: hybrid pacing — accelerated early game, deeper and more demanding late game.
 - Commercial model: free-to-play/free entry. Monetisation mechanisms remain undecided and deferred.
 - Engine: Godot 4.8 Standard / GDScript.
-- Target: Android-first, offline-first.
+- Target: Android-first, fully offline; no runtime network dependency.
 - First business: grocery store in Larkin.
 
 ## M0 — Bootstrap validation
@@ -53,7 +53,7 @@
 
 ## M3 — Persistence and idle progression
 
-- Versioned local save and migration.
+- Versioned local save and migration; no cloud save.
 - Safe write/recovery strategy.
 - Timestamp capture and validation.
 - Bounded offline earnings.
@@ -90,6 +90,9 @@
 - Profile rendering, memory, load times and simulation cost.
 - Test on physical Android devices, including low-memory hardware.
 - Complete touch, accessibility and small-screen QA.
+- Inspect merged Android manifest and packaged dependencies.
+- Verify no INTERNET permission and zero outbound runtime requests.
+- Run OFF-001–OFF-014 from docs/COMPETITOR_ANALYSIS.md.
 - Establish reproducible debug APK builds.
 - Establish release signing and AAB export.
 - Complete crash, save recovery and interruption testing.
@@ -111,3 +114,7 @@ Every milestone requires:
 5. Evidence that the exit gate is met before scope expands.
 
 No milestone should expand into unrelated features merely because the architecture makes them possible.
+
+## Fully offline release gate
+
+Every milestone must preserve the fully offline contract. No remote service, account, cloud save, ad SDK, analytics, billing SDK, remote configuration, online leaderboard or downloaded content may become a dependency. M6 release acceptance includes a fresh first launch in Airplane Mode, manifest and dependency audit, and runtime network monitoring with zero outbound requests. See docs/COMPETITOR_ANALYSIS.md.
