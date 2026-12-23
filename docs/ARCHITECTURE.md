@@ -12,7 +12,7 @@
 - Fixed isometric camera orientation; no camera rotation.
 - 2D pixel-art sprites and tilesets.
 - Compatibility renderer as the initial Android performance baseline.
-- Android-first, offline-first, single-player.
+- Android-first, fully offline, single-player; no network dependency.
 
 Camera pan and zoom are not yet specified. Keep camera behaviour behind a small camera controller so those details can be decided without changing world or simulation code.
 
@@ -86,11 +86,11 @@ Each reusable asset should have a stable identifier and metadata for category, s
 
 ## 7. Persistence
 
-- Local save is the source of truth for MVP.
+- Local save is the sole source of truth; no remote state or cloud save.
 - Include a schema version.
 - Write to a temporary file, validate successful serialization, then replace the previous save.
 - Keep a bounded transaction history for diagnostics.
-- Never trust a cloud timestamp over local validated state in the first release.
+- No cloud timestamp or remote state exists in the current product.
 - Preserve enough state to reconstruct deterministic procedural layouts.
 
 ## 8. Free-to-play boundary
@@ -119,4 +119,17 @@ Initial target is low-to-mid-range Android hardware, including a 2 GB RAM test c
 
 ## 11. Deferred architecture
 
-Cloud save, multiplayer, remote AI/LLM services, ads, in-app purchases, subscriptions and paid expansion systems are not MVP dependencies.
+Cloud save, multiplayer, remote AI/LLM services, ads, billing/in-app purchases, subscriptions and paid expansion systems are excluded from the current fully offline product. Any future exception requires an explicit product decision.
+
+## 12. Fully offline runtime contract
+
+- Do not request Android INTERNET permission in the release manifest.
+- Do not ship network SDKs for ads, analytics, attribution, crash reporting, billing, authentication, remote configuration or cloud storage.
+- Bundle all gameplay content and dependencies required for first launch.
+- Keep all simulation, rival logic, market events, progression and persistence local.
+- Disable Android Auto Backup/cloud backup if the promise is exclusively local save storage.
+- Verify the merged manifest, packaged libraries and runtime network activity for every release candidate.
+- Airplane Mode tests must cover fresh install/first launch, active gameplay, background/resume, process kill/relaunch, save recovery and offline simulation.
+- Device wall-clock time is untrusted; cap elapsed offline simulation and handle negative elapsed time safely.
+
+The app may be distributed through an online store, but the installed runtime must not require connectivity. Store installation/update is a distribution operation, not a gameplay dependency.
