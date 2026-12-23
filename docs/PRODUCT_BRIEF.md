@@ -29,7 +29,7 @@ These decisions are canonical and supersede earlier unresolved options:
 | World | Fictional city of Larkin |
 | Platform | Android first |
 | Runtime | Godot 4.8 Standard + GDScript |
-| Operating model | Offline-first, single-player foundation |
+| Operating model | Fully offline, single-player; no network dependency |
 
 Fixed camera means the isometric orientation does not rotate. Camera pan/zoom behaviour is not yet specified and must not be inferred from this decision.
 
@@ -62,7 +62,7 @@ Exact session lengths, time multipliers, upgrade costs and progression curves re
 - Fixed isometric camera orientation.
 - Local save/load.
 - Offline earnings calculated from elapsed time with a configurable cap.
-- No network dependency.
+- Fully offline operation from first launch after installation; no network dependency.
 - Free entry; no payment required to access the core loop.
 
 ## 6. Core user journeys
@@ -105,7 +105,7 @@ Exact session lengths, time multipliers, upgrade costs and progression curves re
 
 ## 8. Explicitly deferred
 
-Additional industries, real-estate portfolio, prestige, cloud saves, multiplayer, ads, in-app purchases, subscriptions, paid expansions and LLM-driven competitors are deferred. Free-to-play is approved; the monetisation strategy is not.
+Additional industries, real-estate portfolio, prestige, cloud saves, multiplayer, ads, in-app purchases, subscriptions, paid expansions and LLM-driven competitors are deferred. Cloud saves are excluded from the current fully offline product, not a planned MVP dependency. Free-to-play is approved; the monetisation strategy is not.
 
 ## 9. Success observations
 
@@ -125,3 +125,11 @@ For the first playable business loop:
 **Unknown / unresolved:** monetisation mechanisms; camera pan/zoom behaviour; exact progression timings and economy balance; final sprite dimensions and palette; detailed audio direction.
 
 **Deferred:** multiplayer, cloud services, remote AI, additional industries and monetisation implementation.
+
+## 11. Fully offline requirement (canonical)
+
+The game must be fully playable after installation with all network interfaces disabled, including first launch, onboarding, new game, simulation, progression, local saves, loading, offline earnings, settings and all bundled content. No account, authentication, remote API, cloud save, remote configuration, analytics, ad SDK, billing SDK, online leaderboard, multiplayer, remote AI or downloaded content is permitted in the current product.
+
+All content required for gameplay must ship in the installed package. Local game state is authoritative. Saves remain on-device; manual export/import may be considered as a local file workflow, but cloud backup is not part of the product. Release acceptance requires manifest/dependency inspection and zero runtime outbound requests. The detailed OFF-001–OFF-014 test matrix is in docs/COMPETITOR_ANALYSIS.md.
+
+**Commercial implication:** free-to-play remains approved, but monetisation implementation remains unresolved. The current fully offline build has no ads or network-validated purchases. Do not add monetisation SDKs without an explicit change to the offline contract.
